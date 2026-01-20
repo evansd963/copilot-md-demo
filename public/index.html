@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InsightHub Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header id="main-header">
+    <div class="header-content">
+      <h1>📊 InsightHub</h1>
+      <span id="powered-by" class="powered-by">Analytics Dashboard</span>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Total Revenue</span>
+        <span class="kpi-value" id="total-revenue">Loading...</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Total Users</span>
+        <span class="kpi-value" id="total-users">Loading...</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Completed Orders</span>
+        <span class="kpi-value" id="completed-orders">Loading...</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Avg Order Value</span>
+        <span class="kpi-value" id="avg-order-value">Loading...</span>
+      </div>
+    </section>
+
+    <section class="recent-orders">
+      <h2>Recent Orders</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Date</th>
+            <th>Total</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="orders-table">
+          <tr>
+            <td colspan="5">Loading...</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p id="demo-info">InsightHub v1.0.0</p>
+  </footer>
+
+  <script>
+    // Fetch settings and apply customisation
+    fetch('/api/settings')
+      .then(res => res.json())
+      .then(settings => {
+        if (settings.demoConfig) {
+          const header = document.getElementById('main-header');
+          header.style.backgroundColor = settings.demoConfig.brandColor || '#1a1a2e';
+          
+          const poweredBy = document.getElementById('powered-by');
+          poweredBy.textContent = `Powered by ${settings.demoConfig.presentedTo || 'Your Company'}`;
+          
+          const demoInfo = document.getElementById('demo-info');
+          demoInfo.textContent = `Demo presented by ${settings.demoConfig.presenter || 'Presenter'} | ${settings.demoConfig.demoDate || new Date().toLocaleDateString()}`;
+        }
+      });
+
+    // Fetch dashboard data
+    fetch('/api/dashboard')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('total-revenue').textContent = 
+          '£' + data.kpis.totalRevenue.toLocaleString();
+        document.getElementById('total-users').textContent = 
+          data.kpis.totalUsers;
+        document.getElementById('completed-orders').textContent = 
+          data.kpis.completedOrders;
+        document.getElementById('avg-order-value').textContent = 
+          '£' + data.kpis.avgOrderValue.toLocaleString();
+
+        // Populate orders table
+        const tbody = document.getElementById('orders-table');
+        tbody.innerHTML = data.recentOrders.map(order => `
+          <tr>
+            <td>${order.id}</td>
+            <td>${order.customerId}</td>
+            <td>${order.date}</td>
+            <td>£${order.total.toLocaleString()}</td>
+            <td><span class="status status-${order.status}">${order.status}</span></td>
+          </tr>
+        `).join('');
+      });
+  </script>
+</body>
+</html>

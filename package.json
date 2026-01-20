@@ -1,0 +1,27 @@
+{
+  "name": "insighthub-copilot-demo",
+  "version": "1.0.0",
+  "description": "Business analytics dashboard for GitHub Copilot executive demonstrations",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "node --watch src/app.js",
+    "test": "jest --verbose",
+    "test:watch": "jest --watch"
+  },
+  "keywords": ["copilot", "demo", "analytics", "dashboard"],
+  "author": "Demo Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "verbose": true,
+    "collectCoverageFrom": ["src/**/*.js"]
+  }
+}

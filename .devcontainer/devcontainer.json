@@ -1,0 +1,37 @@
+{
+  "name": "Copilot Executive Demo - InsightHub",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "GitHub.copilot",
+        "GitHub.copilot-chat",
+        "esbenp.prettier-vscode",
+        "dbaeumer.vscode-eslint",
+        "humao.rest-client"
+      ],
+      "settings": {
+        "editor.fontSize": 18,
+        "terminal.integrated.fontSize": 16,
+        "editor.lineHeight": 1.8,
+        "editor.minimap.enabled": false,
+        "editor.renderWhitespace": "none",
+        "editor.guides.indentation": false,
+        "breadcrumbs.enabled": false,
+        "workbench.colorTheme": "Default Dark Modern",
+        "github.copilot.enable": {
+          "*": true
+        },
+        "github.copilot.editor.enableAutoCompletions": true
+      }
+    }
+  },
+  "postCreateCommand": "npm install",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "InsightHub Dashboard",
+      "onAutoForward": "openBrowser"
+    }
+  }
+}
