@@ -1,6 +1,6 @@
-# 📋 Copilot Demo - Quick Cheat Sheet
+# 📋 Copilot Agentic Demo - Cheat Sheet
 
-**Print this out and keep it next to you!**
+**Keep this open on a second screen!**
 
 ---
 
@@ -8,116 +8,141 @@
 
 | Action | Windows | Mac |
 |--------|---------|-----|
+| Open Copilot Chat | `Ctrl+Shift+I` | `Cmd+Shift+I` |
 | Accept suggestion | `Tab` | `Tab` |
 | Dismiss suggestion | `Esc` | `Esc` |
-| Open Copilot Chat | `Ctrl+Shift+I` | `Cmd+Shift+I` |
-| Next suggestion | `Alt+]` | `Option+]` |
-| Previous suggestion | `Alt+[` | `Option+[` |
+| Inline Chat | `Ctrl+I` | `Cmd+I` |
 
 ---
 
-## Quick Reference: What to Type
+## The Three Acts
 
-### Act 1: Autocomplete (formatting.js)
+### ACT 1: Context Awareness (2 mins)
+
+**Open:** `.github/copilot-instructions.md` (show briefly)
+
+**Prompt:**
 ```
-// Format a number as British pounds with proper symbol and comma separators
-```
-```
-// Format a date as "15th January 2025" with ordinal suffix
-```
-```
-// Calculate percentage change between two values, handle division by zero
+@workspace How should I format currency values in this project? And what are the customer loyalty tiers?
 ```
 
-### Act 2: Explain (analyticsService.js)
-Select `calculateCustomerLifetimeValue` → Chat:
+**What to say:** "Copilot reads our company standards automatically."
+
+---
+
+### ACT 2: The Big Agentic Task (6 mins) ⭐
+
+**Switch to Agent mode first!**
+
+**THE PROMPT (copy exactly):**
 ```
-/explain
+Implement the customer loyalty tier system. 
+
+The getCustomerTier function in userService.js has a TODO - implement it to calculate tiers based on order history (Bronze < £500, Silver £500-1999, Gold £2000+).
+
+Also implement the formatCustomerTier function in formatting.js to return a nice display object with tier name, colour, and emoji.
+
+Then add a new API endpoint GET /api/customers/tiers that returns all customers with their tiers.
+
+Finally, add tests for getCustomerTier in a new test file.
+
+Run the tests to make sure everything works.
 ```
+
+**Point out as it works:**
+- "It's reading the codebase to understand the structure"
+- "Notice it's using British English — 'colour' not 'color'"
+- "Now it's running the tests..."
+- "A test failed — watch it fix itself"
+
+---
+
+### ACT 3: Show It Works (2 mins)
+
+```bash
+npm start
+```
+
 Then:
-```
-What edge cases or potential bugs does this function not handle?
-```
-
-### Act 3: Bug Hunt (orderService.js)  
-Select `applyDiscount` → Chat:
-```
-Review this function for bugs
-```
-Then:
-```
-Fix this bug and show me the corrected code
+```bash
+curl http://localhost:3000/api/customers/tiers
 ```
 
-### Act 4: Personalise (settings.js)
+---
+
+## Backup Prompts (if main demo stalls)
+
+### Quick Win #1: Bug Hunt
+Open `src/api/orderService.js`, select `applyDiscount` function:
 ```
-Add a demoConfig object with: presentedTo as 'TechCorp Leadership Team', brandColor as '#1E3A8A', presenter as 'Dan', and demoDate as today's date in a nice format
+Review this function for bugs that would cost money in production
 ```
 
-### Act 5: Tests (userService.js)
-Select `validateUserRegistration` → Chat:
+### Quick Win #2: Code Explanation
+Open `src/api/analyticsService.js`, select `calculateCustomerLifetimeValue`:
 ```
-Generate comprehensive Jest unit tests for this function, including edge cases and boundary conditions
+Explain this function as if I'm a new developer joining the team
 ```
 
-### Act 6: Docs
-Select all of analyticsService.js → Chat:
+### Quick Win #3: Generate & Run Tests
 ```
-Add comprehensive JSDoc documentation to all functions in this file
+Generate comprehensive Jest tests for validateUserRegistration in userService.js, run them, and fix any failures
 ```
+
+---
+
+## Recovery Commands
+
+| Situation | What to type |
+|-----------|-------------|
+| Stuck mid-task | `Continue with the implementation` |
+| Tests failing | `Read the error and fix the root cause` |
+| Incomplete | `What's left to do? Finish it.` |
+| Wrong approach | `Stop. Let's try a different approach.` |
 
 ---
 
 ## Terminal Commands
 
 ```bash
-npm start      # Run the app
-npm test       # Run tests  
+npm start      # Run the app (port 3000)
+npm test       # Run Jest tests
 ```
 
 ---
 
-## Files to Open (In Order)
+## Key Files
 
-1. `src/utils/formatting.js` — empty, for autocomplete
-2. `src/api/analyticsService.js` — complex function to explain
-3. `src/api/orderService.js` — has the bug
-4. `src/config/settings.js` — personalisation
-5. `src/api/userService.js` — for test generation
+| File | Purpose |
+|------|---------|
+| `.github/copilot-instructions.md` | Company coding standards |
+| `src/api/userService.js` | Has TODO for tier function |
+| `src/utils/formatting.js` | Has TODO for tier formatter |
+| `src/api/orderService.js` | Has the discount bug |
+| `src/app.js` | Express server (add endpoints here) |
 
 ---
 
-## The Bug (In Case You Need to Explain It)
+## The Discount Bug (for reference)
 
-**Location**: `orderService.js`, line 54
-
-**Wrong**:
+**Wrong:**
 ```javascript
-newTotal = order.total * (discount.value / 100);
+newTotal = order.total * (discount.value / 100);  // Charges 20% OF total
 ```
 
-**Right**:
-```javascript  
-newTotal = order.total * (1 - discount.value / 100);
+**Right:**
+```javascript
+newTotal = order.total * (1 - discount.value / 100);  // Gives 20% OFF
 ```
 
-**Impact**: Customer gets charged 20% OF total, not 20% OFF!
-
----
-
-## Emergency Pivots
-
-- **Copilot not working?** → Restart Codespace, check license
-- **Stuck on any step?** → Skip to next act
-- **Everything broken?** → "Let me show the code review feature instead"
+**Impact:** Customer gets charged 20% OF total, not 20% OFF! On a £1000 order with 20% discount, they pay £200 instead of £800.
 
 ---
 
 ## Key Talking Points
 
-- ✅ "20 words in, production-ready functions out"
-- ✅ "New developer onboarding in seconds"  
-- ✅ "Bug that would have cost real money"
-- ✅ "QA coverage in seconds, not days"
-- ✅ "Documentation that actually gets written"
-- ✅ "Not replacing developers—giving them superpowers"
+- ✅ "One prompt, four files, tests passing"
+- ✅ "It follows our company standards automatically"
+- ✅ "Watch it fix its own mistakes"
+- ✅ "Not autocomplete — an AI teammate"
+- ✅ "Not replacing developers — giving them superpowers"

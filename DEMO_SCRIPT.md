@@ -1,281 +1,178 @@
-# 🎯 GitHub Copilot Executive Demo Script
+# 🚀 GitHub Copilot Agentic Demo Script
 
-## The Pitch (30 seconds)
+## The Pitch (20 seconds)
 
-> "In the next 15 minutes, I'm going to show you how GitHub Copilot transforms a single developer into an entire team. We'll write code, find bugs, generate tests, and create documentation—tasks that would normally take half a day, done in a coffee break."
+> "I'm going to show you something that would have seemed like science fiction two years ago. An AI that understands your entire codebase, follows your company's coding standards, and can autonomously implement features across multiple files. Not autocomplete — **an AI teammate**."
 
 ---
 
 ## Pre-Demo Checklist ✅
 
-**30 minutes before:**
-- [ ] Open GitHub, navigate to this repo
-- [ ] Click **Code** → **Codespaces** → **Create codespace on main**
-- [ ] Wait for container to build (~2-3 mins first time)
-- [ ] Verify Copilot icon (🤖) appears in VS Code status bar
-- [ ] Run `npm test` to verify tests work
-- [ ] Run `npm start` to verify app runs
-- [ ] Open the dashboard in browser, confirm it loads
-- [ ] Stop the server (Ctrl+C)
-- [ ] Close all files except this one
+**Before the demo:**
+- [ ] Open GitHub → This repo → **Code** → **Codespaces** → **Create codespace on main**
+- [ ] Wait for container to build (~2 mins)
+- [ ] Verify Copilot icon appears in status bar
+- [ ] Run `npm test` to verify tests pass
+- [ ] Open Copilot Chat (Ctrl/Cmd + Shift + I)
+- [ ] **Close all files** — we'll open them fresh
 
-**Just before demo:**
-- [ ] Increase VS Code font size if needed: `Cmd/Ctrl + +`
-- [ ] Close all browser tabs except the Codespace
+**Just before:**
+- [ ] Increase font size: `Cmd/Ctrl + +` (do this 2-3 times)
 - [ ] Turn on Do Not Disturb
 
 ---
 
-## ACT 1: The Magic of Autocomplete (3 mins)
+## ACT 1: "Copilot Knows Your Company" (2 mins)
 
-### Setup
-Open `src/utils/formatting.js` (it's empty)
-
-### Script
-> "Let's start simple. I need some utility functions. Watch what happens when I just describe what I want."
-
-### Live Coding
-
-Type this comment and wait:
-```javascript
-// Format a number as British pounds with proper symbol and comma separators
-```
-**[Wait for Copilot suggestion → Press Tab to accept]**
-
-Type this comment:
-```javascript
-// Format a date as "15th January 2025" with ordinal suffix  
-```
-**[Wait → Tab]**
-
-Type this comment:
-```javascript
-// Calculate percentage change between two values, handle division by zero
-```
-**[Wait → Tab]**
-
-### Talking Point
-> "I typed three comments—maybe 20 words. Copilot wrote three production-ready functions with edge case handling. That's 15 minutes of developer time saved, and we're one minute into the demo."
-
----
-
-## ACT 2: Understanding Complex Code (3 mins)
-
-### Setup
-Open `src/api/analyticsService.js`
-
-### Script
-> "Now let's look at something more realistic. This function calculates customer lifetime value—it's the kind of complex business logic that makes onboarding new developers slow and expensive."
+### The Setup
+> "First, let me show you something powerful. We've given Copilot context about our organisation."
 
 ### Demo Steps
 
-1. **Select the entire `calculateCustomerLifetimeValue` function** (lines 4-21)
+1. **Open `.github/copilot-instructions.md`** — scroll through it briefly
+   
+   > "This file tells Copilot our coding standards, our business domain, even things like 'we use British English' and 'customers have Bronze, Silver, and Gold tiers'. Copilot reads this for every interaction."
 
-2. **Open Copilot Chat**: Press `Ctrl+Shift+I` (Windows) or `Cmd+Shift+I` (Mac)
+2. **Open Copilot Chat** and type:
+   ```
+   @workspace How should I format currency values in this project? And what are the customer loyalty tiers?
+   ```
 
-3. **Type**: `/explain`
-
-4. **Wait for explanation**
-
-### Talking Point
-> "A new developer joining your team might take half a day to understand this function. Copilot explains it in seconds—the business logic, the edge cases, everything."
-
-### Follow-up Demo
-
-5. **In Copilot Chat, type**:
-> "What edge cases or potential bugs does this function not handle?"
-
-**[Wait for response—it should identify things like negative values, invalid dates, etc.]**
+3. **Wait for response** — Copilot should reference the instructions file and explain GBP formatting + tier thresholds
 
 ### Talking Point
-> "That's instant code review from a senior developer. On demand. For any code in your organisation."
+> "I didn't tell it those rules just now. It learned them from our instructions file. Every developer on the team gets the same consistent guidance, automatically."
 
 ---
 
-## ACT 3: Finding and Fixing Bugs (3 mins)
+## ACT 2: "The Agentic Task" (6 mins) ⭐ THE MAIN EVENT
 
-### Setup
-Open `src/api/orderService.js`
+### The Setup
+> "Now watch this. I'm going to give Copilot a real feature request — the kind that would normally take a developer an afternoon. One prompt. Multiple files. Let's go."
 
-### Script
-> "Here's where it gets interesting. This function applies discount codes to orders. There's a bug in here that would cost real money if it reached production. Let's see if Copilot can find it."
+### The Big Ask
 
-### Demo Steps
+**In Copilot Chat, switch to Agent mode** (click the mode selector or use the dropdown), then type:
 
-1. **Select the `applyDiscount` function** (lines 44-62)
+```
+Implement the customer loyalty tier system. 
 
-2. **In Copilot Chat, type**:
-> "Review this function for bugs"
+The getCustomerTier function in userService.js has a TODO - implement it to calculate tiers based on order history (Bronze < £500, Silver £500-1999, Gold £2000+).
 
-3. **Wait**—Copilot should identify that the percentage calculation is wrong
+Also implement the formatCustomerTier function in formatting.js to return a nice display object with tier name, colour, and emoji.
 
-### The Bug Explained
-```javascript
-// The bug:
-newTotal = order.total * (discount.value / 100);  // WRONG!
+Then add a new API endpoint GET /api/customers/tiers that returns all customers with their tiers.
 
-// Should be:
-newTotal = order.total * (1 - discount.value / 100);  // CORRECT
+Finally, add tests for getCustomerTier in a new test file.
+
+Run the tests to make sure everything works.
 ```
 
-### Talking Point
-> "This bug means a customer applying a 20% discount gets charged 20% OF their total instead of 20% OFF. On a £1,000 order, they'd pay £200 instead of £800. Copilot caught it instantly."
+### What to Point Out (as Copilot works)
 
-### Fix the Bug
+**As it edits userService.js:**
+> "Watch — it's reading the orders to understand the data structure... now implementing the tier logic with the exact thresholds from our instructions file."
 
-4. **In Copilot Chat, type**:
-> "Fix this bug and show me the corrected code"
+**As it edits formatting.js:**
+> "It's jumping to another file now. See how it's using British English — 'colour' not 'color'. That's from our instructions."
 
-5. **Accept the suggestion** and replace the buggy code
+**As it creates the API endpoint:**
+> "Now it's wiring up a new endpoint... it knows our API conventions from the codebase."
 
-### Talking Point
-> "Bug found, explained, and fixed in under a minute. How much does a production bug cost your organisation?"
+**As it creates/runs tests:**
+> "And now tests. Watch — it's actually running them..."
 
----
+**If tests fail:**
+> "Perfect — a test failed. Watch what happens... it reads the error, understands the problem, and fixes it. This is the game-changer."
 
-## ACT 4: Personalisation (3 mins)
-
-### Setup
-Open `src/config/settings.js`
-
-### Script
-> "Let's personalise this application for your organisation. This is the kind of customisation that usually means a ticket in the backlog."
-
-### Demo Steps
-
-1. **Place cursor after the comment on line 7**
-
-2. **In Copilot Chat, type**:
-> "Add a demoConfig object with: presentedTo as 'TechCorp Leadership Team', brandColor as '#1E3A8A', presenter as 'Dan', and demoDate as today's date in a nice format"
-
-3. **Accept the suggestion**
-
-The result should look something like:
-```javascript
-demoConfig: {
-  presentedTo: 'TechCorp Leadership Team',
-  brandColor: '#1E3A8A',
-  presenter: 'Dan',
-  demoDate: new Date().toLocaleDateString('en-GB', { 
-    weekday: 'long', 
-    year: 'numeric', 
-    month: 'long', 
-    day: 'numeric' 
-  })
-}
-```
-
-### Talking Point
-> "Customisation that would normally need a developer ticket, done in 30 seconds."
+### Talking Point (when complete)
+> "One prompt. Four files touched. Tests written and passing. That's not autocomplete — that's an AI developer who understands the whole system."
 
 ---
 
-## ACT 5: Generating Tests (3 mins)
-
-### Setup
-Open `src/api/userService.js`
-
-### Script
-> "Testing is crucial but often skipped when deadlines loom. Let's see Copilot generate a comprehensive test suite."
+## ACT 3: "See It Work" (2 mins)
 
 ### Demo Steps
 
-1. **Select the `validateUserRegistration` function** (lines 20-34)
+1. **In the terminal, run:**
+   ```bash
+   npm start
+   ```
 
-2. **In Copilot Chat, type**:
-> "Generate comprehensive Jest unit tests for this function, including edge cases and boundary conditions"
+2. **Open the browser** (should auto-open, or click localhost:3000)
 
-3. **Wait for test generation**
+3. **In a new terminal or browser, test the new endpoint:**
+   ```bash
+   curl http://localhost:3000/api/customers/tiers
+   ```
+   
+   Or just show: "We could add this to the dashboard UI with another prompt."
 
-4. **Create a new file**: `tests/userService.comprehensive.test.js`
+### The Close
 
-5. **Paste the generated tests**
-
-6. **Run the tests**:
-```bash
-npm test
-```
-
-### Talking Point
-> "Copilot just generated 10-15 test cases covering valid inputs, invalid emails, short passwords, age boundaries, and edge cases. That's an hour of QA work in 30 seconds."
-
----
-
-## ACT 6: Documentation (2 mins)
-
-### Demo Steps
-
-1. **Select the entire `analyticsService.js` file** (Ctrl/Cmd + A)
-
-2. **In Copilot Chat, type**:
-> "Add comprehensive JSDoc documentation to all functions in this file"
-
-3. **Accept and apply**
-
-4. **In Copilot Chat, type**:
-> "Generate a README.md for this project with: overview, architecture diagram in Mermaid, setup instructions, and API endpoints"
-
-5. **Create the README and show it**
-
-### Talking Point
-> "Documentation is the first casualty of tight deadlines. With Copilot, it's essentially free."
-
----
-
-## ACT 7: The Big Finish (2 mins)
-
-### Demo Steps
-
-1. **Start the server**:
-```bash
-npm start
-```
-
-2. **The dashboard opens automatically** (or click the localhost link)
-
-3. **Show the personalised header** with their company name and brand colour
-
-4. **Click around briefly**
-
-### Closing Statement
-
-> "In 15 minutes, we've:
-> - Written utility functions from comments
-> - Explained complex business logic instantly  
-> - Found and fixed a bug that would have cost real money
-> - Personalised the entire application
-> - Generated a comprehensive test suite
-> - Created professional documentation
+> "Let's recap what just happened:
 >
-> One person with Copilot just did the work of a developer, a QA engineer, a technical writer, and a code reviewer.
+> - Copilot understood our **company coding standards** from a config file
+> - It implemented a **complete feature across 4 files** from a single prompt
+> - It wrote **tests** and **ran them** — fixing its own mistakes
+> - It followed our conventions: British English, GBP formatting, our tier definitions
 >
-> **Not replacing your developers—giving each of them superpowers.**"
+> This isn't a typing assistant. This is a **junior developer who never sleeps, never forgets the coding standards, and works at machine speed.**
+>
+> **The question isn't whether AI will change software development. It's whether your competitors are already using this.**"
 
 ---
 
-## Backup Plans 🆘
+## Backup Prompts 🆘
+
+If the big ask stalls, try these smaller "wow" moments:
+
+### Quick Win #1: Bug Hunt (2 mins)
+Open `src/api/orderService.js`, select the `applyDiscount` function, then ask:
+```
+Review this function for bugs that would cost money in production
+```
+*(There's a bug where percentage discount calculates wrongly)*
+
+### Quick Win #2: Explain Complex Code (1 min)
+Open `src/api/analyticsService.js`, select `calculateCustomerLifetimeValue`, ask:
+```
+Explain this function as if I'm a new developer joining the team
+```
+
+### Quick Win #3: Generate Tests (2 mins)
+```
+Generate comprehensive Jest tests for the validateUserRegistration function in userService.js, run them, and fix any that fail
+```
+
+---
+
+## Troubleshooting
 
 | If this happens... | Do this... |
 |-------------------|-----------|
-| Copilot not suggesting | Check status bar icon, restart Codespace |
-| Suggestions seem wrong | Say "Let me try rephrasing that" and retry |
-| npm install fails | Skip to code review/explanation demos |
-| Tests fail | "This is realistic—let me debug with Copilot" |
-| App won't start | Focus on code generation demos instead |
-| Total disaster | "Let me show you the pre-built version" |
+| Agent not working | Check you're in Agent mode (not Ask or Edit) |
+| Copilot seems stuck | Say "Continue" or rephrase the prompt |
+| Tests keep failing | "Read the error carefully and fix the root cause" |
+| Feature incomplete | "What's left to do? Complete the implementation" |
+| Total disaster | "Let me show you a simpler example" → Quick Win #1 |
 
 ---
 
-## Questions You Might Get
+## Questions You'll Get
 
-**"Is it always this accurate?"**
-> "It's very good about 80% of the time. The key is that even when it needs tweaking, you're starting from 80% done rather than zero."
+**"How does it know our coding standards?"**
+> "The `.github/copilot-instructions.md` file. Every team can define their own. It's version-controlled like any other code."
 
-**"What about security/IP concerns?"**
-> "Copilot Business tier doesn't use your code to train models. Your code stays private."
+**"Is this secure? Does our code leave the organisation?"**
+> "With Copilot Business and Enterprise, your code is never used to train models. It stays private."
 
-**"How much does it cost?"**
-> "Around $19/month per developer. If it saves 30 minutes a day, that's paid back in the first week."
+**"What if it makes mistakes?"**
+> "It does, sometimes. But it's like having a junior developer — you review the work. The difference is this junior works 100x faster."
 
-**"Can it replace developers?"**
-> "No—it makes developers faster and happier. The thinking, architecture, and decisions are still human. It handles the typing."
+**"How much does this cost?"**
+> "About $19-39/month per developer. If it saves an hour a week, it pays for itself in day one."
+
+**"Will this replace our developers?"**
+> "No — it replaces the tedious parts of their job. Your developers will do more interesting work, faster. The ones using these tools will outperform those who don't."
+

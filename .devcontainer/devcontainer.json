@@ -1,5 +1,5 @@
 {
-  "name": "Copilot Executive Demo - InsightHub",
+  "name": "Copilot Agentic Demo - InsightHub",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
   "customizations": {
     "vscode": {
@@ -22,7 +22,9 @@
         "github.copilot.enable": {
           "*": true
         },
-        "github.copilot.editor.enableAutoCompletions": true
+        "github.copilot.editor.enableAutoCompletions": true,
+        "chat.agent.enabled": true,
+        "chat.agent.maxRequests": 30
       }
     }
   },
